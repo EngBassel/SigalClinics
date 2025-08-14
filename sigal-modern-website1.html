@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigal Clinics - Competency & Care</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #213e7b;
+            --primary-cyan: #00afdd;
+            --light-cyan: rgba(0, 175, 221, 0.1);
+            --dark-blue: #1a2f5a;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-gray: #6c757d;
+            --gradient-1: linear-gradient(135deg, #00afdd 0%, #213e7b 100%);
+            --gradient-2: linear-gradient(45deg, #213e7b 0%, #00afdd 100%);
+            --shadow-soft: 0 10px 40px rgba(33, 62, 123, 0.1);
+            --shadow-hover: 0 20px 60px rgba(0, 175, 221, 0.2);
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #fff;
+        }
+        
+        body.rtl {
+            font-family: 'Tajawal', Arial, sans-serif;
+            direction: rtl;
+        }
+        
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .lang-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 2px solid var(--primary-cyan);
+            border-radius: 20px;
+            color: var(--primary-blue);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .lang-btn.active {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 175, 221, 0.2);
+        }
+        
+        /* RTL Adjustments */
+        .rtl .nav-container {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .nav-menu {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .logo {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .hero-container {
+            direction: rtl;
+        }
+        
+        .rtl .hero-buttons {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .floating-card-1 {
+            right: auto;
+            left: -50px;
+        }
+        
+        .rtl .floating-card-2 {
+            left: auto;
+            right: -50px;
+        }
+        
+        .rtl .services-grid,
+        .rtl .doctors-grid {
+            direction: rtl;
+        }
+        
+        .rtl .about-container,
+        .rtl .contact-container {
+            direction: rtl;
+        }
+        
+        .rtl .features-list li {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .contact-details li {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .testimonial-author {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .footer-container {
+            direction: rtl;
+        }
+        
+        .rtl .social-links {
+            flex-direction: row-reverse;
+        }
+        
+        .rtl .experience-badge {
+            right: auto;
+            left: -30px;
+        }
+        
+        /* Hide/Show language specific content */
+        .lang-en {
+            display: block;
+        }
+        
+        .lang-ar {
+            display: none;
+        }
+        
+        body.rtl .lang-en {
+            display: none;
+        }
+        
+        body.rtl .lang-ar {
+            display: block;
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 5px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 175, 221, 0.3);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 175, 221, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--light-cyan) 0%, rgba(33, 62, 123, 0.05) 100%);
+            overflow: hidden;
+            margin-top: 80px;
+        }
+        
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            right: -20%;
+            width: 60%;
+            height: 100%;
+            opacity: 0.1;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2300afdd' fill-opacity='1' d='M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,128C672,107,768,85,864,90.7C960,96,1056,128,1152,138.7C1248,149,1344,139,1392,133.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat center;
+            background-size: cover;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .hero-content .arabic {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.3s forwards;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.6s forwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.9s forwards;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 175, 221, 0.3);
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 175, 221, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 15px 40px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: slideInRight 1s ease 0.5s forwards;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow-hover);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-card-1 {
+            top: 20%;
+            right: -50px;
+            animation-delay: 0s;
+        }
+        
+        .floating-card-2 {
+            bottom: 20%;
+            left: -50px;
+            animation-delay: 1s;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: var(--light-gray);
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotateY(360deg);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .experience-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow-hover);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .experience-badge .number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        .experience-badge .text {
+            font-size: 1rem;
+        }
+        
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .about-content .highlight {
+            font-size: 1.3rem;
+            color: var(--primary-cyan);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        
+        .features-list li {
+            padding: 10px 0;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            width: 30px;
+            height: 30px;
+            background: var(--light-cyan);
+            color: var(--primary-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Doctors Section */
+        .doctors {
+            padding: 100px 0;
+            background: var(--light-gray);
+        }
+        
+        .doctors-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .doctor-image {
+            width: 100%;
+            height: 300px;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .doctor-image::after {
+            content: '👨‍⚕️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+        }
+        
+        .doctor-info {
+            padding: 25px;
+        }
+        
+        .doctor-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .doctor-info .specialty {
+            color: var(--primary-cyan);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-info .bio {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 20px 0;
+        }
+        
+        .testimonial-card {
+            min-width: 350px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            scroll-snap-align: start;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 4rem;
+            color: var(--primary-cyan);
+            opacity: 0.2;
+        }
+        
+        .testimonial-text {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .author-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 3px;
+        }
+        
+        .author-info .rating {
+            color: gold;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-cyan) 100%);
+            color: white;
+        }
+        
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info p {
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .contact-details {
+            list-style: none;
+        }
+        
+        .contact-details li {
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            opacity: 0.9;
+        }
+        
+        .contact-details .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+        }
+        
+        .form-button {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .form-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 175, 221, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--primary-cyan);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            padding: 8px 0;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li:hover {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+        
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-cyan);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .hero-container,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .floating-card {
+                display: none;
+            }
+            
+            .experience-badge {
+                position: static;
+                margin: 30px auto;
+            }
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease 2s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        .loader-content {
+            text-align: center;
+        }
+        
+        .loader-logo {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        .loader-text {
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-logo"></div>
+            <div class="loader-text">سيجال Sigal</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <span>Sigal <span class="lang-ar" style="display:none">سيجال</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home"><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a></li>
+                <li><a href="#services"><span class="lang-en">Services</span><span class="lang-ar">الخدمات</span></a></li>
+                <li><a href="#about"><span class="lang-en">About</span><span class="lang-ar">عن سيجال</span></a></li>
+                <li><a href="#doctors"><span class="lang-en">Doctors</span><span class="lang-ar">الأطباء</span></a></li>
+                <li><a href="#testimonials"><span class="lang-en">Reviews</span><span class="lang-ar">التقييمات</span></a></li>
+                <li><a href="#contact"><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">
+                <span class="lang-en">Book Appointment</span>
+                <span class="lang-ar">احجز موعد</span>
+            </a>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ar')">عربي</button>
+            </div>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    <span class="lang-en">Excellence in Dental Care</span>
+                    <span class="lang-ar">التميز في طب الأسنان</span>
+                </h1>
+                <p class="arabic">كفاءة واهتمام - Competency & Care</p>
+                <p>
+                    <span class="lang-en">Over 25 years of trusted dental expertise, combining advanced technology with compassionate care to create your perfect smile.</span>
+                    <span class="lang-ar">أكثر من 25 عامًا من الخبرة الموثوقة في طب الأسنان، نجمع بين التكنولوجيا المتقدمة والرعاية الرحيمة لخلق ابتسامتك المثالية.</span>
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        <span class="lang-en">Book Consultation</span>
+                        <span class="lang-ar">احجز استشارة</span>
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        <span class="lang-en">Our Services</span>
+                        <span class="lang-ar">خدماتنا</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600" alt="Modern Dental Clinic">
+                </div>
+                <div class="floating-card floating-card-1">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">
+                        <span class="lang-en">Years Experience</span>
+                        <span class="lang-ar">سنوات الخبرة</span>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">
+                        <span class="lang-en">Happy Patients</span>
+                        <span class="lang-ar">مريض سعيد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>
+                <span class="lang-en">Our Premium Services</span>
+                <span class="lang-ar">خدماتنا المتميزة</span>
+            </h2>
+            <p>
+                <span class="lang-en">Comprehensive dental care with the latest technology and techniques</span>
+                <span class="lang-ar">رعاية أسنان شاملة بأحدث التقنيات والتكنولوجيا</span>
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🦷</div>
+                <h3>
+                    <span class="lang-en">General Dentistry</span>
+                    <span class="lang-ar">طب الأسنان العام</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Complete oral health care including cleanings, fillings, and preventive treatments for the whole family.</span>
+                    <span class="lang-ar">رعاية صحة الفم الكاملة بما في ذلك التنظيف والحشوات والعلاجات الوقائية لجميع أفراد الأسرة.</span>
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>
+                    <span class="lang-en">Cosmetic Dentistry</span>
+                    <span class="lang-ar">طب الأسنان التجميلي</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Transform your smile with veneers, whitening, and aesthetic treatments using cutting-edge technology.</span>
+                    <span class="lang-ar">حوّل ابتسامتك بالفينير والتبييض والعلاجات التجميلية باستخدام أحدث التقنيات.</span>
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>
+                    <span class="lang-en">Orthodontics</span>
+                    <span class="lang-ar">تقويم الأسنان</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Straighten your teeth with traditional braces or invisible aligners for a perfect smile.</span>
+                    <span class="lang-ar">قوّم أسنانك بالتقويم التقليدي أو المقومات الشفافة للحصول على ابتسامة مثالية.</span>
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>
+                    <span class="lang-en">Oral Surgery</span>
+                    <span class="lang-ar">جراحة الفم</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Expert surgical procedures including wisdom teeth removal and dental implants with minimal discomfort.</span>
+                    <span class="lang-ar">إجراءات جراحية متخصصة بما في ذلك خلع ضروس العقل وزراعة الأسنان بأقل قدر من الانزعاج.</span>
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👶</div>
+                <h3>
+                    <span class="lang-en">Pediatric Dentistry</span>
+                    <span class="lang-ar">طب أسنان الأطفال</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Specialized dental care for children in a friendly, comfortable environment.</span>
+                    <span class="lang-ar">رعاية أسنان متخصصة للأطفال في بيئة ودية ومريحة.</span>
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>
+                    <span class="lang-en">Periodontics</span>
+                    <span class="lang-ar">أمراض اللثة</span>
+                </h3>
+                <p>
+                    <span class="lang-en">Advanced gum disease treatment and prevention to maintain healthy teeth and gums.</span>
+                    <span class="lang-ar">علاج أمراض اللثة المتقدم والوقاية للحفاظ على صحة الأسنان واللثة.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=600" alt="Sigal Clinic Interior">
+                </div>
+                <div class="experience-badge">
+                    <div class="number">25+</div>
+                    <div class="text">
+                        <span class="lang-en">Years</span>
+                        <span class="lang-ar">عاماً</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>
+                    <span class="lang-en">Leading Dental Excellence Since 1995</span>
+                    <span class="lang-ar">رائدون في التميز في طب الأسنان منذ 1995</span>
+                </h2>
+                <p class="highlight">
+                    <span class="lang-en">Two successful practices in Riyadh</span>
+                    <span class="lang-ar">فرعان ناجحان في الرياض</span>
+                </p>
+                <p>
+                    <span class="lang-en">Sigal Dental Clinic was established in 1995 by a group of highly qualified Dental Consultants. We are dedicated to providing our patients with the highest quality of dental care across all specialties.</span>
+                    <span class="lang-ar">تأسست عيادات سيجال لطب الأسنان عام 1995 من قبل مجموعة من استشاريي طب الأسنان المؤهلين تأهيلاً عالياً. نحن ملتزمون بتزويد مرضانا بأعلى جودة من رعاية الأسنان عبر جميع التخصصات.</span>
+                </p>
+                <p>
+                    <span class="lang-en">Our excellent reputation has been earned through consistently high quality and outstanding results provided by our experienced dental and technical team.</span>
+                    <span class="lang-ar">لقد اكتسبنا سمعتنا الممتازة من خلال الجودة العالية المستمرة والنتائج المتميزة التي يقدمها فريقنا من أطباء الأسنان والفنيين ذوي الخبرة.</span>
+                </p>
+                <ul class="features-list">
+                    <li>
+                        <span class="lang-en">State-of-the-art technology and equipment</span>
+                        <span class="lang-ar">أحدث التقنيات والمعدات</span>
+                    </li>
+                    <li>
+                        <span class="lang-en">Internationally trained specialists</span>
+                        <span class="lang-ar">أخصائيون مدربون دولياً</span>
+                    </li>
+                    <li>
+                        <span class="lang-en">Comprehensive dental specialties</span>
+                        <span class="lang-ar">تخصصات أسنان شاملة</span>
+                    </li>
+                    <li>
+                        <span class="lang-en">Patient-centered approach</span>
+                        <span class="lang-ar">نهج يركز على المريض</span>
+                    </li>
+                </ul>
+                <a href="#contact" class="btn-primary">
+                    <span class="lang-en">Schedule Your Visit</span>
+                    <span class="lang-ar">احجز زيارتك</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="section-header">
+            <h2>
+                <span class="lang-en">Meet Our Expert Team</span>
+                <span class="lang-ar">تعرف على فريق خبرائنا</span>
+            </h2>
+            <p>
+                <span class="lang-en">Highly qualified consultants and specialists dedicated to your oral health</span>
+                <span class="lang-ar">استشاريون وأخصائيون مؤهلون تأهيلاً عالياً مكرسون لصحة فمك</span>
+            </p>
+        </div>
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <div class="doctor-image"></div>
+                <div class="doctor-info">
+                    <h3>
+                        <span class="lang-en">Dr. Ahmed Al-Rashid</span>
+                        <span class="lang-ar">د. أحمد الراشد</span>
+                    </h3>
+                    <p class="specialty">
+                        <span class="lang-en">Oral Surgery Specialist</span>
+                        <span class="lang-ar">أخصائي جراحة الفم</span>
+                    </p>
+                    <p class="bio">
+                        <span class="lang-en">15+ years experience in complex oral surgeries and dental implants.</span>
+                        <span class="lang-ar">أكثر من 15 عامًا من الخبرة في جراحات الفم المعقدة وزراعة الأسنان.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="doctor-card">
+                <div class="doctor-image"></div>
+                <div class="doctor-info">
+                    <h3>
+                        <span class="lang-en">Dr. Sarah Hassan</span>
+                        <span class="lang-ar">د. سارة حسن</span>
+                    </h3>
+                    <p class="specialty">
+                        <span class="lang-en">Cosmetic Dentistry</span>
+                        <span class="lang-ar">طب الأسنان التجميلي</span>
+                    </p>
+                    <p class="bio">
+                        <span class="lang-en">Expert in smile makeovers and aesthetic dental treatments.</span>
+                        <span class="lang-ar">خبيرة في تجميل الابتسامة وعلاجات الأسنان التجميلية.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="doctor-card">
+                <div class="doctor-image"></div>
+                <div class="doctor-info">
+                    <h3>
+                        <span class="lang-en">Dr. Mohammed Khalil</span>
+                        <span class="lang-ar">د. محمد خليل</span>
+                    </h3>
+                    <p class="specialty">
+                        <span class="lang-en">Orthodontics</span>
+                        <span class="lang-ar">تقويم الأسنان</span>
+                    </p>
+                    <p class="bio">
+                        <span class="lang-en">Specialized in advanced orthodontic treatments and Invisalign.</span>
+                        <span class="lang-ar">متخصص في علاجات تقويم الأسنان المتقدمة والإنفزلاين.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="doctor-card">
+                <div class="doctor-image"></div>
+                <div class="doctor-info">
+                    <h3>
+                        <span class="lang-en">Dr. Fatima Al-Zahra</span>
+                        <span class="lang-ar">د. فاطمة الزهراء</span>
+                    </h3>
+                    <p class="specialty">
+                        <span class="lang-en">Pediatric Dentistry</span>
+                        <span class="lang-ar">طب أسنان الأطفال</span>
+                    </p>
+                    <p class="bio">
+                        <span class="lang-en">Creating positive dental experiences for children.</span>
+                        <span class="lang-ar">خلق تجارب إيجابية لطب الأسنان للأطفال.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>
+                <span class="lang-en">What Our Patients Say</span>
+                <span class="lang-ar">ماذا يقول مرضانا</span>
+            </h2>
+            <p>
+                <span class="lang-en">Real experiences from our valued patients</span>
+                <span class="lang-ar">تجارب حقيقية من مرضانا الكرام</span>
+            </p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        <span class="lang-en">Exceptional service and care! The team at Sigal made my dental implant procedure comfortable and stress-free. Highly recommended!</span>
+                        <span class="lang-ar">خدمة ورعاية استثنائية! جعل فريق سيجال إجراء زراعة الأسنان مريحًا وخاليًا من الإجهاد. أوصي به بشدة!</span>
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>
+                                <span class="lang-en">Abdullah Khan</span>
+                                <span class="lang-ar">عبدالله خان</span>
+                            </h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        <span class="lang-en">Best dental experience in Riyadh. The clinic is modern, clean, and the staff is incredibly professional and caring.</span>
+                        <span class="lang-ar">أفضل تجربة لطب الأسنان في الرياض. العيادة حديثة ونظيفة والموظفون محترفون ومهتمون بشكل لا يصدق.</span>
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <h4>
+                                <span class="lang-en">Sara Mohammed</span>
+                                <span class="lang-ar">سارة محمد</span>
+                            </h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        <span class="lang-en">My children love coming here! The pediatric team knows how to make dental visits fun and comfortable for kids.</span>
+                        <span class="lang-ar">أطفالي يحبون القدوم إلى هنا! يعرف فريق طب الأطفال كيفية جعل زيارات الأسنان ممتعة ومريحة للأطفال.</span>
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">FA</div>
+                        <div class="author-info">
+                            <h4>
+                                <span class="lang-en">Fatima Ali</span>
+                                <span class="lang-ar">فاطمة علي</span>
+                            </h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        <span class="lang-en">After 25 years, Sigal continues to provide excellent service. They truly care about their patients' well-being.</span>
+                        <span class="lang-ar">بعد 25 عامًا، تواصل سيجال تقديم خدمة ممتازة. إنهم يهتمون حقًا برفاهية مرضاهم.</span>
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">OA</div>
+                        <div class="author-info">
+                            <h4>
+                                <span class="lang-en">Omar Ahmed</span>
+                                <span class="lang-ar">عمر أحمد</span>
+                            </h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>
+                    <span class="lang-en">Get In Touch</span>
+                    <span class="lang-ar">تواصل معنا</span>
+                </h2>
+                <p>
+                    <span class="lang-en">Ready to transform your smile? Contact us today to schedule your consultation at one of our two convenient Riyadh locations.</span>
+                    <span class="lang-ar">مستعد لتحويل ابتسامتك؟ اتصل بنا اليوم لتحديد موعد استشارتك في أحد موقعينا المناسبين في الرياض.</span>
+                </p>
+                <ul class="contact-details">
+                    <li>
+                        <span class="icon">📍</span>
+                        <span>
+                            <span class="lang-en">Olaya Branch: King Fahd Road, Riyadh</span>
+                            <span class="lang-ar">فرع العليا: طريق الملك فهد، الرياض</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="icon">📍</span>
+                        <span>
+                            <span class="lang-en">Takassusi Branch: Al Takassusi St, Riyadh</span>
+                            <span class="lang-ar">فرع التخصصي: شارع التخصصي، الرياض</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="icon">📞</span>
+                        <span>+966 11 XXX XXXX</span>
+                    </li>
+                    <li>
+                        <span class="icon">✉️</span>
+                        <span>info@sigalclinics.com</span>
+                    </li>
+                    <li>
+                        <span class="icon">🕐</span>
+                        <span>
+                            <span class="lang-en">Sat-Thu: 9:00 AM - 9:00 PM</span>
+                            <span class="lang-ar">السبت-الخميس: 9:00 ص - 9:00 م</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-en">Full Name</span>
+                            <span class="lang-ar">الاسم الكامل</span>
+                        </label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-en">Phone Number</span>
+                            <span class="lang-ar">رقم الهاتف</span>
+                        </label>
+                        <input type="tel" placeholder="Your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-en">Email</span>
+                            <span class="lang-ar">البريد الإلكتروني</span>
+                        </label>
+                        <input type="email" placeholder="Your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-en">Service Needed</span>
+                            <span class="lang-ar">الخدمة المطلوبة</span>
+                        </label>
+                        <input type="text" placeholder="e.g., General Checkup, Cosmetic Dentistry">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-en">Message</span>
+                            <span class="lang-ar">الرسالة</span>
+                        </label>
+                        <textarea rows="4" placeholder="Tell us about your dental needs"></textarea>
+                    </div>
+                    <button type="submit" class="form-button">
+                        <span class="lang-en">Book Appointment</span>
+                        <span class="lang-ar">احجز موعد</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>
+                    <span class="lang-en">Sigal Clinics</span>
+                    <span class="lang-ar">عيادات سيجال</span>
+                </h3>
+                <p style="opacity: 0.8; line-height: 1.8;">
+                    <span class="lang-en">Leading dental care provider in Riyadh since 1995. Your smile is our priority.</span>
+                    <span class="lang-ar">مزود رائد لرعاية الأسنان في الرياض منذ عام 1995. ابتسامتك هي أولويتنا.</span>
+                </p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>
+                    <span class="lang-en">Quick Links</span>
+                    <span class="lang-ar">روابط سريعة</span>
+                </h3>
+                <ul>
+                    <li><a href="#services">
+                        <span class="lang-en">Our Services</span>
+                        <span class="lang-ar">خدماتنا</span>
+                    </a></li>
+                    <li><a href="#about">
+                        <span class="lang-en">About Us</span>
+                        <span class="lang-ar">عن سيجال</span>
+                    </a></li>
+                    <li><a href="#doctors">
+                        <span class="lang-en">Our Team</span>
+                        <span class="lang-ar">فريقنا</span>
+                    </a></li>
+                    <li><a href="#contact">
+                        <span class="lang-en">Contact</span>
+                        <span class="lang-ar">اتصل بنا</span>
+                    </a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>
+                    <span class="lang-en">Services</span>
+                    <span class="lang-ar">الخدمات</span>
+                </h3>
+                <ul>
+                    <li><a href="#">
+                        <span class="lang-en">General Dentistry</span>
+                        <span class="lang-ar">طب الأسنان العام</span>
+                    </a></li>
+                    <li><a href="#">
+                        <span class="lang-en">Cosmetic Dentistry</span>
+                        <span class="lang-ar">طب الأسنان التجميلي</span>
+                    </a></li>
+                    <li><a href="#">
+                        <span class="lang-en">Orthodontics</span>
+                        <span class="lang-ar">تقويم الأسنان</span>
+                    </a></li>
+                    <li><a href="#">
+                        <span class="lang-en">Oral Surgery</span>
+                        <span class="lang-ar">جراحة الفم</span>
+                    </a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>
+                    <span class="lang-en">Contact Info</span>
+                    <span class="lang-ar">معلومات الاتصال</span>
+                </h3>
+                <ul>
+                    <li>
+                        <span class="lang-en">📍 Olaya & Takassusi, Riyadh</span>
+                        <span class="lang-ar">📍 العليا والتخصصي، الرياض</span>
+                    </li>
+                    <li>📞 +966 11 XXX XXXX</li>
+                    <li>✉️ info@sigalclinics.com</li>
+                    <li>
+                        <span class="lang-en">🕐 Sat-Thu: 9AM - 9PM</span>
+                        <span class="lang-ar">🕐 السبت-الخميس: 9ص - 9م</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Sigal Clinics. All rights reserved. | Competency & Care كفاءة واهتمام</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Switcher
+        function setLanguage(lang) {
+            const body = document.body;
+            const langButtons = document.querySelectorAll('.lang-btn');
+            
+            if (lang === 'ar') {
+                body.classList.add('rtl');
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+                langButtons[0].classList.remove('active');
+                langButtons[1].classList.add('active');
+            } else {
+                body.classList.remove('rtl');
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'en');
+                langButtons[1].classList.remove('active');
+                langButtons[0].classList.add('active');
+            }
+            
+            // Store language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+        
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            if (savedLang === 'ar') {
+                setLanguage('ar');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.service-card, .doctor-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const isArabic = document.body.classList.contains('rtl');
+            const message = isArabic ? 
+                'شكراً لطلب موعدك! سنتواصل معك قريباً.' : 
+                'Thank you for your appointment request! We will contact you soon.';
+            alert(message);
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            navMenu.style.position = 'absolute';
+            navMenu.style.top = '100%';
+            navMenu.style.left = '0';
+            navMenu.style.right = '0';
+            navMenu.style.background = 'white';
+            navMenu.style.flexDirection = 'column';
+            navMenu.style.padding = '20px';
+            navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        });
+
+        // Counter animation for statistics
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + '+';
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when in view
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('25')) {
+                            animateCounter(stat, 25);
+                        } else if (text.includes('50K')) {
+                            stat.textContent = '50K+';
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.floating-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+    </script>
+    <script>
+    = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.service-card, .doctor-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your appointment request! We will contact you soon.');
+            this.reset();
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            navMenu.style.position = 'absolute';
+            navMenu.style.top = '100%';
+            navMenu.style.left = '0';
+            navMenu.style.right = '0';
+            navMenu.style.background = 'white';
+            navMenu.style.flexDirection = 'column';
+            navMenu.style.padding = '20px';
+            navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        });
+
+        // Counter animation for statistics
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + '+';
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when in view
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('25')) {
+                            animateCounter(stat, 25);
+                        } else if (text.includes('50K')) {
+                            stat.textContent = '50K+';
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.floating-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
